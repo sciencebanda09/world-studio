@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you reference this paper, please cite it as below."
+title: "World Studio: Grounded Prompt-to-Physics with Explicit Human Checkpoints"
+type: software
+authors:
+  - family-names: "Dev"
+    given-names: "Shashank"
+    affiliation: "Syntheta AI, India"
+    email: "ctoshashank@synthetaai.com"
+  - family-names: "Singh"
+    given-names: "Hardit"
+    affiliation: "School of Mechanical Engineering, Purdue University"
+  - family-names: "Aditya"
+    given-names: "Jay"
+    affiliation: "Syntheta AI, India"
+preferred-citation:
+  type: conference-paper
+  title: "World Studio: Grounded Prompt-to-Physics with Explicit Human Checkpoints"
+  authors:
+    - family-names: "Dev"
+      given-names: "Shashank"
+      affiliation: "Syntheta AI, India"
+    - family-names: "Singh"
+      given-names: "Hardit"
+      affiliation: "School of Mechanical Engineering, Purdue University"
+    - family-names: "Aditya"
+      given-names: "Jay"
+      affiliation: "Syntheta AI, India"
+  collection-title: "Workshop on Designing the Human-Robot Boundary: From Human Guidance to Robot Autonomy in Real-World Deployment (HRB), IEEE-RAS International Conference on Humanoid Robots (Humanoids)"
+  year: 2026

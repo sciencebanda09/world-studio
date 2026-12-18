@@ -5,13 +5,14 @@
 ### Accepted at *Designing the Human-Robot Boundary: From Human Guidance to Robot Autonomy in Real-World Deployment*
 **IEEE-RAS International Conference on Humanoid Robots (Humanoids) 2026 — HRB Workshop**
 
-[**Shashank Dev**](https://github.com/sciencebanda09)<sup>1</sup> &nbsp;&middot;&nbsp; **Hardit Singh**<sup>2</sup> &nbsp;&middot;&nbsp; **Jay Aditya**<sup>1</sup>
+[**Shashank Dev**](https://orcid.org/0009-0008-7568-4036)<sup>1</sup> [![ORCID](https://img.shields.io/badge/ORCID-0009--0008--7568--4036-A6CE39?style=flat-square&logo=orcid&logoColor=white)](https://orcid.org/0009-0008-7568-4036) &nbsp;&middot;&nbsp; **Hardit Singh**<sup>2</sup> &nbsp;&middot;&nbsp; **Jay Aditya**<sup>1</sup>
 
 <sup>1</sup>Syntheta AI, India &nbsp;&nbsp;|&nbsp;&nbsp; <sup>2</sup>School of Mechanical Engineering, Purdue University, West Lafayette, IN, USA
 
 [![Paper PDF](https://img.shields.io/badge/Paper-Download_PDF-b31b1b?style=for-the-badge&logo=adobeacrobatreader&logoColor=white)](paper/World_Studio_Humanoids2026_HRB.pdf)
 [![Decision](https://img.shields.io/badge/Decision-Accepted_(Avg_Rating_6.00)-2ea44f?style=for-the-badge)](assets/openreview_acceptance.png)
 [![Venue](https://img.shields.io/badge/IEEE--RAS_Humanoids_2026-HRB_Workshop-00629B?style=for-the-badge)](paper/World_Studio_Humanoids2026_HRB.pdf)
+[![ORCID](https://img.shields.io/badge/ORCID-0009--0008--7568--4036-A6CE39?style=for-the-badge&logo=orcid&logoColor=white)](https://orcid.org/0009-0008-7568-4036)
 
 </div>
 
@@ -126,4 +127,4 @@ If you find this work useful in your research, please cite:
 
 ## Contact
 
-For questions or correspondence regarding the paper, please contact **Shashank Dev** (`ctoshashank@synthetaai.com`).
+For questions or correspondence regarding the paper, please contact **Shashank Dev** (`ctoshashank@synthetaai.com` · [ORCID: 0009-0008-7568-4036](https://orcid.org/0009-0008-7568-4036)).

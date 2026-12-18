@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>World Studio: Grounded Prompt-to-Physics with Explicit Human Checkpoints</title>
+  <meta name="description" content="World Studio compiles natural-language prompts into interactive MuJoCo + GPU-batched differentiable XPBD simulations with explicit human checkpoints, 16x16 tactile arrays, and a 3.2M-parameter 3D memory world model.">
+
+  <!-- Google Scholar Highwire Press Metadata -->
+  <meta name="citation_title" content="World Studio: Grounded Prompt-to-Physics with Explicit Human Checkpoints">
+  <meta name="citation_author" content="Dev, Shashank">
+  <meta name="citation_author_institution" content="Syntheta AI">
+  <meta name="citation_author" content="Singh, Hardit">
+  <meta name="citation_author_institution" content="School of Mechanical Engineering, Purdue University">
+  <meta name="citation_author" content="Aditya, Jay">
+  <meta name="citation_author_institution" content="Syntheta AI">
+  <meta name="citation_publication_date" content="2026">
+  <meta name="citation_conference_title" content="Workshop on Designing the Human-Robot Boundary: From Human Guidance to Robot Autonomy in Real-World Deployment (HRB), IEEE-RAS International Conference on Humanoid Robots (Humanoids)">
+  <meta name="citation_language" content="en">
+  <meta name="citation_pdf_url" content="https://sciencebanda09.github.io/world-studio/paper/World_Studio_Humanoids2026_HRB.pdf">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #fcfcfd;
+      --surface: #ffffff;
+      --border: #e5e7eb;
+      --text: #111827;
+      --muted: #4b5563;
+      --accent: #0f4c81;
+      --accent-soft: #eff6ff;
+      --crimson: #b31b1b;
+      --green: #15803d;
+      --green-soft: #f0fdf4;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+    }
+    .topbar {
+      background: #111827;
+      color: #f9fafb;
+      font-size: 0.82rem;
+      padding: 0.55rem 1.25rem;
+      text-align: center;
+      letter-spacing: 0.01em;
+    }
+    .topbar span.tag {
+      background: var(--crimson);
+      color: #fff;
+      font-weight: 600;
+      padding: 0.15rem 0.5rem;
+      border-radius: 3px;
+      margin-right: 0.5rem;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+    }
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 2.75rem 1.5rem 4.5rem;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 2.25rem;
+    }
+    .venue-pill {
+      display: inline-block;
+      background: var(--green-soft);
+      color: var(--green);
+      border: 1px solid #bbf7d0;
+      border-radius: 999px;
+      padding: 0.3rem 0.95rem;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+    h1 {
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: clamp(1.85rem, 3.6vw, 2.55rem);
+      line-height: 1.22;
+      font-weight: 700;
+      margin: 0 0 1.15rem;
+      color: #0b1324;
+    }
+    .authors {
+      font-size: 1.08rem;
+      font-weight: 500;
+      margin-bottom: 0.45rem;
+    }
+    .authors a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .authors a:hover { text-decoration: underline; }
+    .affiliations {
+      color: var(--muted);
+      font-size: 0.94rem;
+      margin-bottom: 1.5rem;
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.65rem;
+      margin-top: 1.25rem;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.58rem 1.1rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+    }
+    .btn:hover {
+      transform: translateY(-1px);
+      border-color: #cbd5e1;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.06);
+    }
+    .btn-primary {
+      background: var(--crimson);
+      border-color: var(--crimson);
+      color: #fff;
+    }
+    .btn-primary:hover { border-color: #991b1b; background: #991b1b; }
+    .btn-dark {
+      background: #1f2937;
+      border-color: #1f2937;
+      color: #fff;
+    }
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.75rem 2rem;
+      margin-bottom: 1.75rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.025);
+    }
+    h2 {
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 1.45rem;
+      margin: 0 0 0.9rem;
+      color: #0b1324;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.5rem;
+    }
+    .abstract-text {
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 1.06rem;
+      text-align: justify;
+      color: #1f2937;
+      margin: 0;
+    }
+    figure {
+      margin: 0;
+    }
+    figure img {
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      display: block;
+    }
+    figcaption {
+      margin-top: 0.75rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+      text-align: center;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+      gap: 1.25rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      margin-top: 0.5rem;
+    }
+    th, td {
+      padding: 0.6rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    th {
+      background: #f8fafc;
+      font-weight: 600;
+      color: #1e293b;
+    }
+    tr.highlight td {
+      background: var(--accent-soft);
+      font-weight: 600;
+    }
+    ul.highlights {
+      margin: 0;
+      padding-left: 1.2rem;
+    }
+    ul.highlights li {
+      margin-bottom: 0.65rem;
+    }
+    .pdf-frame {
+      width: 100%;
+      height: 760px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    pre.bibtex {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 1.15rem 1.25rem;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.84rem;
+      line-height: 1.55;
+      margin: 0;
+    }
+    .bib-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.75rem;
+    }
+    .bib-header h2 {
+      border: none;
+      padding: 0;
+      margin: 0;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.86rem;
+      margin-top: 2rem;
+    }
+    @media (max-width: 640px) {
+      section { padding: 1.25rem; }
+      .grid-2 { grid-template-columns: 1fr; }
+      .pdf-frame { height: 480px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <span class="tag">Open Access e-Print</span>
+    IEEE-RAS Humanoids 2026 Workshop &mdash; Designing the Human-Robot Boundary (HRB)
+  </div>
+
+  <div class="container">
+    <header>
+      <div class="venue-pill">Accepted &middot; IEEE-RAS Humanoids 2026 HRB Workshop (Submission #11 &middot; Avg Review: 6.00)</div>
+      <h1>World Studio: Grounded Prompt-to-Physics with Explicit Human Checkpoints</h1>
+      <div class="authors">
+        <a href="https://orcid.org/0009-0008-7568-4036" target="_blank" rel="noopener">Shashank Dev</a><sup>1</sup> &nbsp;&middot;&nbsp;
+        <span>Hardit Singh</span><sup>2</sup> &nbsp;&middot;&nbsp;
+        <span>Jay Aditya</span><sup>1</sup>
+      </div>
+      <div class="affiliations">
+        <sup>1</sup>Syntheta AI, India &nbsp;&nbsp;|&nbsp;&nbsp;
+        <sup>2</sup>School of Mechanical Engineering, Purdue University, West Lafayette, IN, USA
+      </div>
+
+      <div class="btn-row">
+        <a class="btn btn-primary" href="paper/World_Studio_Humanoids2026_HRB.pdf" target="_blank" rel="noopener">
+          &#128196; Download Paper (PDF)
+        </a>
+        <a class="btn btn-dark" href="https://github.com/sciencebanda09/world-studio" target="_blank" rel="noopener">
+          &#128187; GitHub Repository
+        </a>
+        <a class="btn" href="https://scholar.google.com/citations?user=eY7K5-sAAAAJ" target="_blank" rel="noopener">
+          &#127891; Google Scholar
+        </a>
+        <a class="btn" href="https://orcid.org/0009-0008-7568-4036" target="_blank" rel="noopener">
+          &#127380; ORCID
+        </a>
+        <button class="btn" onclick="copyBibtex()" id="copyBtn">
+          &#128203; Copy BibTeX
+        </button>
+      </div>
+    </header>
+
+    <section>
+      <figure>
+        <img src="assets/world_studio_overview.png" alt="World Studio Interface Overview">
+        <figcaption>
+          <strong>Figure 1.</strong> World Studio interface during task execution: <strong>(a)</strong> Live tactile telemetry (16&times;16) and gripper force tracking, <strong>(b)</strong> Interactive MuJoCo 3D viewport (Franka Panda), and <strong>(c)</strong> Conversational prompt and scene specification dialogue.
+        </figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <h2>Abstract</h2>
+      <p class="abstract-text">
+        Reliable robot learning requires human oversight for specification, supervision, and recovery, yet simulation tools rarely treat these as first-class primitives. We present <strong>World Studio</strong>, compiling natural-language prompts into interactive simulations. To handle articulated manipulation alongside compliant objects, World Studio couples MuJoCo with a custom GPU-batched, differentiable Extended Position-Based Dynamics (XPBD) engine for cloth and 16&times;16 tactile arrays via kinematic collider coupling. Worlds are grounded in <strong>2,595 verified models</strong> (<strong>637 articulated</strong>) with automated settling checks (<strong>89.2%</strong> pass rate across 324 candidate worlds). Ambiguous prompts trigger clarifying dialogue rather than silent substitutions, checkpoints are revision-aware, and demonstrations export to LeRobot v3.0. For fast in-browser inspection, a <strong>3.2M-parameter 3D memory world model</strong> splats unprojected RGB-D geometry, achieving <strong>27.0 dB</strong> revisit PSNR at <strong>47 ms/step</strong> on CPU. Downstream policies trained on World Studio gated exports achieve an <strong>86.0% success rate</strong> across 100 held-out unseen environments, compared to <strong>48.0%</strong> when trained on uncurated rollouts. We evaluate the system on interactive folding, report consequence gating, and distill boundary design lessons.
+      </p>
+    </section>
+
+    <section>
+      <h2>Key Contributions &amp; Boundary Lessons</h2>
+      <ul class="highlights">
+        <li><strong>Grounded Prompt Compilation (<em>Clarify or Reject, Never Silently Swap</em>):</strong> Grounds scenes in 2,595 verified physical assets (637 articulated) with 89.2% direct settling pass rate across 324 prompts and <strong>0% false-asset substitution</strong> via UUID lookup.</li>
+        <li><strong>Hybrid Rigid&ndash;Deformable &amp; Tactile Co-Simulation:</strong> Couples MuJoCo articulated dynamics (7-DoF Franka Panda, 23-DoF Unitree G1 humanoid) with GPU-batched PyTorch XPBD cloth and 16&times;16 fingertip tactile arrays at 100 Hz.</li>
+        <li><strong>In-Browser 3D Memory World Model &amp; Revision-Aware Export:</strong> 3.2M-parameter point-memory model achieves 27.0 dB revisit PSNR over 30 steps at 47 ms/step on CPU; verified demonstrations export to LeRobot v3.0 with revision-aware checkpoint invalidation.</li>
+        <li><strong>Offline-Validated Consequence Gating:</strong> Calibrated causal consequence model (&Delta;MSE = 0.228, risk accuracy 0.874 / recall 0.810) halts promotion when upper risk bound exceeds 0.75, closing the human tactile recovery loop.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Quantitative Evaluation</h2>
+      <div class="grid-2">
+        <div>
+          <strong>Consequence Model Promotion Gates</strong>
+          <table>
+            <thead>
+              <tr><th>Gate Metric</th><th>Threshold</th><th>Achieved</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>&Delta;MSE (scaled units)</td><td>&le; 0.25</td><td><strong>0.228</strong></td></tr>
+              <tr><td>Risk accuracy / recall</td><td>&ge; 0.72 / &ge; 0.55</td><td><strong>0.874 / 0.810</strong></td></tr>
+              <tr><td>Positive-risk rate</td><td>[0.01, 0.8]</td><td><strong>0.275</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div>
+          <strong>Downstream Policy (100 Held-Out Unseen Worlds)</strong>
+          <table>
+            <thead>
+              <tr><th>Pipeline</th><th>Success</th><th>Median Miss</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Open-loop replay baseline</td><td>14.0%</td><td>0.184 m</td></tr>
+              <tr><td>Policy (without gating / raw)</td><td>48.0%</td><td>0.089 m</td></tr>
+              <tr class="highlight"><td>Policy (with World Studio)</td><td>86.0%</td><td>0.031 m</td></tr>
+              <tr><td>Scripted oracle (upper bound)</td><td>92.0%</td><td>0.018 m</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Workshop Peer-Review Selection</h2>
+      <figure>
+        <img src="assets/openreview_acceptance.png" alt="OpenReview Acceptance — IEEE-RAS Humanoids 2026 Workshop HRB">
+        <figcaption>
+          Selected for <em>Designing the Human-Robot Boundary: From Human Guidance to Robot Autonomy in Real-World Deployment</em> (IEEE-RAS Humanoids 2026 Workshop HRB, Submission #11 &mdash; Recommendation: <strong>Accept</strong>, Official Reviews: 6 / 6).
+        </figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <h2>Full Paper</h2>
+      <iframe class="pdf-frame" src="paper/World_Studio_Humanoids2026_HRB.pdf" title="World Studio Paper PDF"></iframe>
+    </section>
+
+    <section id="citation">
+      <div class="bib-header">
+        <h2>BibTeX Citation</h2>
+        <button class="btn" onclick="copyBibtex()">Copy</button>
+      </div>
+      <pre class="bibtex" id="bibtexBlock">@inproceedings{dev2026worldstudio,
+  title     = {World Studio: Grounded Prompt-to-Physics with Explicit Human Checkpoints},
+  author    = {Dev, Shashank and Singh, Hardit and Aditya, Jay},
+  booktitle = {Workshop on Designing the Human-Robot Boundary: From Human Guidance to Robot Autonomy in Real-World Deployment (HRB), IEEE-RAS International Conference on Humanoid Robots (Humanoids)},
+  year      = {2026}
+}</pre>
+    </section>
+
+    <footer>
+      Correspondence: <strong>Shashank Dev</strong> (<a href="mailto:ctoshashank@synthetaai.com">ctoshashank@synthetaai.com</a>) &middot; Paper-only repository (no source code distributed).
+    </footer>
+  </div>
+
+  <script>
+    function copyBibtex() {
+      const text = document.getElementById('bibtexBlock').innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        const btn = document.getElementById('copyBtn');
+        const prev = btn.innerHTML;
+        btn.innerHTML = '&#9989; Copied BibTeX!';
+        setTimeout(() => { btn.innerHTML = prev; }, 2000);
+      });
+    }
+  </script>
+</body>
+</html>

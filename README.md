@@ -9,9 +9,10 @@
 
 <sup>1</sup>Syntheta AI, India &nbsp;&nbsp;|&nbsp;&nbsp; <sup>2</sup>School of Mechanical Engineering, Purdue University, West Lafayette, IN, USA
 
+[![Project Page](https://img.shields.io/badge/Project_Page-Live_Paper_View-0f4c81?style=for-the-badge&logo=googlechrome&logoColor=white)](https://sciencebanda09.github.io/world-studio/)
 [![Paper PDF](https://img.shields.io/badge/Paper-Download_PDF-b31b1b?style=for-the-badge&logo=adobeacrobatreader&logoColor=white)](paper/World_Studio_Humanoids2026_HRB.pdf)
 [![Decision](https://img.shields.io/badge/Decision-Accepted_(Avg_Rating_6.00)-2ea44f?style=for-the-badge)](assets/openreview_acceptance.png)
-[![Venue](https://img.shields.io/badge/IEEE--RAS_Humanoids_2026-HRB_Workshop-00629B?style=for-the-badge)](paper/World_Studio_Humanoids2026_HRB.pdf)
+[![Google Scholar](https://img.shields.io/badge/Google_Scholar-Profile-4285F4?style=for-the-badge&logo=googlescholar&logoColor=white)](https://scholar.google.com/citations?user=eY7K5-sAAAAJ)
 [![ORCID](https://img.shields.io/badge/ORCID-0009--0008--7568--4036-A6CE39?style=for-the-badge&logo=orcid&logoColor=white)](https://orcid.org/0009-0008-7568-4036)
 
 </div>
@@ -127,4 +128,4 @@ If you find this work useful in your research, please cite:
 
 ## Contact
 
-For questions or correspondence regarding the paper, please contact **Shashank Dev** (`ctoshashank@synthetaai.com` · [ORCID: 0009-0008-7568-4036](https://orcid.org/0009-0008-7568-4036)).
+For questions or correspondence regarding the paper, please contact **Shashank Dev** (`ctoshashank@synthetaai.com` · [Google Scholar](https://scholar.google.com/citations?user=eY7K5-sAAAAJ) · [ORCID: 0009-0008-7568-4036](https://orcid.org/0009-0008-7568-4036)).
